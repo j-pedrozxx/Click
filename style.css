@@ -1,0 +1,80 @@
+body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #111, #000);
+    color: #fff;
+    font-family: system-ui, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    overflow: hidden;
+}
+
+h1 {
+    opacity: 0.9;
+}
+
+.timer {
+    font-size: 1.1rem;
+    opacity: 0.85;
+}
+
+button {
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #00f2ff, #0066ff);
+    color: #000;
+    box-shadow: 0 0 25px rgba(0,180,255,0.6);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#count {
+    font-size: 3rem;
+    color: #00f2ff;
+    text-shadow: 0 0 20px rgba(0,242,255,0.8);
+}
+
+/* CONQUISTA */
+#achievement {
+    position: absolute;
+    top: 15%;
+    padding: 20px 30px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 1.4rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: 0.4s ease;
+}
+
+#achievement.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* RANKING */
+.ranking {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.ranking h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.ranking ol {
+    list-style-position: inside;
+    opacity: 0.85;
+}

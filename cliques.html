@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de Cliques</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Contador de Cliques</h1>
+
+    <div class="timer">
+        ⏱️ Tempo: <span id="time">0.00</span>s
+    </div>
+
+    <button id="clickButton">Clique aqui</button>
+
+    <p>Contagem: <span id="count">0</span></p>
+
+    <div id="achievement">🎉 Parabéns! 100 cliques 🎉</div>
+
+    <div class="ranking">
+        <h2>🏆 Ranking (Top 5)</h2>
+        <ol id="rankingList"></ol>
+    </div>
+<button id="resetButton">Reset</button>
+
+<script>
+    const button = document.getElementById('clickButton');
+    const countDisplay = document.getElementById('count');
+    const timeDisplay = document.getElementById('time');
+    const achievement = document.getElementById('achievement');
+    const rankingList = document.getElementById('rankingList');
+
+    let count = 0;
+    let startTime = null;
+    let timerInterval = null;
+    let finished = false;
+
+    loadRanking();
+
+    button.addEventListener('click', () => {
+        if (finished) return;
+
+        if (count === 0) startTimer();
+
+        count++;
+        countDisplay.textContent = count;
+
+        if (count === 100) finish();
+    });
+    const resetButton = document.getElementById('resetButton');
+
+resetButton.addEventListener('click', resetGame);
+
+function resetGame() {
+    // parar cronômetro
+    clearInterval(timerInterval);
+
+    // resetar estado
+    count = 0;
+    finished = false;
+    startTime = null;
+
+    // resetar UI
+    countDisplay.textContent = 0;
+    timeDisplay.textContent = '0.00';
+    achievement.classList.remove('show');
+}
+
+
+    function startTimer() {
+        startTime = performance.now();
+        timerInterval = setInterval(() => {
+            const elapsed = (performance.now() - startTime) / 1000;
+            timeDisplay.textContent = elapsed.toFixed(2);
+        }, 10);
+    }
+
+    function finish() {
+        finished = true;
+        clearInterval(timerInterval);
+
+        achievement.classList.add('show');
+        saveRanking(parseFloat(timeDisplay.textContent));
+        loadRanking();
+    }
+
+    function saveRanking(time) {
+        const ranking = JSON.parse(localStorage.getItem('ranking')) || [];
+        ranking.push(time);
+        ranking.sort((a, b) => a - b);
+        localStorage.setItem('ranking', JSON.stringify(ranking.slice(0, 5)));
+    }
+
+    function loadRanking() {
+        const ranking = JSON.parse(localStorage.getItem('ranking')) || [];
+        rankingList.innerHTML = '';
+        ranking.forEach(time => {
+            const li = document.createElement('li');
+            li.textContent = `${time.toFixed(2)}s`;
+            rankingList.appendChild(li);
+        });
+    }
+</script>
+
+</body>
+</html>
